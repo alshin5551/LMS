@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 70%; margin: 40px auto; padding: 20px; background: white; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); border-radius: 8px; }
+        h2 { text-align: center; color: #007bff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 8px 12px; border-radius: 5px; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ticket Details</h2>
+    <table>
+        <tr><th>Ticket ID</th><td>{{ ticket.ticket_id }}</td></tr>
+        <tr><th>User</th><td>{{ ticket.user.username }}</td></tr>
+        <tr><th>Name</th><td>{{ ticket.name }}</td></tr>
+        <tr><th>Email</th><td>{{ ticket.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ ticket.phone }}</td></tr>
+        <tr><th>Title</th><td>{{ ticket.title }}</td></tr>
+        <tr><th>Description</th><td>{{ ticket.description }}</td></tr>
+        <tr><th>Priority</th><td>{{ ticket.priority }}</td></tr>
+        <tr><th>Category</th><td>{{ ticket.category }}</td></tr>
+        <tr><th>Status</th><td>{{ ticket.status }}</td></tr>
+        <tr><th>Created At</th><td>{{ ticket.created_at }}</td></tr>
+        <tr><th>Updated At</th><td>{{ ticket.updated_at }}</td></tr>
+    </table>
+
+    {% if ticket.screenshots %}
+    <h3>Screenshot:</h3>
+    <img src="{{ ticket.screenshots.url }}" alt="Screenshot" style="max-width:100%;">
+    {% endif %}
+
+    {% if ticket.recordings %}
+    <h3>Recording:</h3>
+    <audio controls>
+        <source src="{{ ticket.recordings.url }}" type="audio/mpeg">
+    </audio>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'agent_dashboard' %}" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logout-btn {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .review-submit {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Welcome, {{ request.user.username }}!</h2>
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+</header>
+
+<div class="container">
+    <!-- ✅ Raise a Ticket Button at the Top -->
+    <a href="{% url 'raise_ticket' %}" class="btn">Raise a Ticket</a>&nbsp;&nbsp;
+
+    <!-- ✅ Track Your Tickets Button -->
+    <a href="{% url 'track_tickets' %}" class="btn">Track Your Tickets</a><br><br>
+
+    <!-- ✅ Ticket Search Engine -->
+    <div class="ticket-search">
+        <input type="text" id="searchTicketId" placeholder="Enter Ticket ID">
+        <button onclick="searchTicket()">Search Ticket</button>
+        <p id="searchResult"></p>
+    </div>
+
+    <!-- ✅ Review Box with Submit Button Below -->
+    <h3>Write a Review:</h3>
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green; font-weight: bold;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <textarea id="reviewText" placeholder="Share your experience..." rows="4" cols="50"></textarea>
+    <button class="review-submit" onclick="submitReview()">Submit Review</button>
+</div>
+
+<footer>
+    Contact Support: +91-9876543210
+</footer>
+
+<script>
+    // ✅ Ticket Search Engine Function
+    /*function searchTicket() {
+        var ticketId = document.getElementById("searchTicketId").value;
+        if (ticketId) {
+            document.getElementById("searchResult").innerText = "Searching for Ticket ID: " + ticketId;
+        } else {
+            alert("❌ Please enter a valid Ticket ID.");
+        }
+    }*/
+   
+    // ✅ Ticket Search Engine Function (Now Fetches Status)
+    function searchTicket() {
+        var ticketId = document.getElementById("searchTicketId").value;
+
+        if (ticketId) {
+            fetch(`/search-ticket-status/${ticketId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status) {
+                        document.getElementById("searchResult").innerText =
+                            `Ticket ID: ${ticketId} | Status: ${data.status}`;
+                    } else {
+                        document.getElementById("searchResult").innerText = "❌ Ticket not found!";
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching ticket status:", error);
+                    document.getElementById("searchResult").innerText = "❌ Error retrieving ticket status.";
+                });
+        } else {
+            alert("❌ Please enter a valid Ticket ID.");
+        }
+    }
+
+
+    // ✅ Review Submission Function
+    function submitReview() {
+        var review = document.getElementById("reviewText").value;
+        if (review.trim() !== "") {
+            alert("✅ Thank you for your review!");
+        } else {
+            alert("❌ Please enter your review before submitting.");
+        }
+    }
+</script>
+
+</body>
+</html>

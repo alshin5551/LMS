@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Your Tickets</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        .view-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .view-btn:hover {
+            background-color: #218838;
+        }
+        .back-btn {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Track Your Tickets</h2>
+</header>
+
+<div class="container">
+    <h3>All Your Raised Tickets:</h3>
+
+    <table class="ticket-table">
+        <tr>
+            <th>Ticket ID</th>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Assigned Agent</th> <!-- ✅ Show assigned agent -->
+            <th>Created At</th> <!-- ✅ Show ticket creation date -->
+            <th>Actions</th>
+        </tr>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.ticket_id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>{{ ticket.priority }}</td>
+            <td>{{ ticket.status }}</td>
+            <td>{% if ticket.assigned_agent %} {{ ticket.assigned_agent.user.username }} {% else %} Not Assigned {% endif %}</td> <!-- ✅ Display assigned agent -->
+            <td>{{ ticket.created_at|date:"d M Y, H:i" }}</td> <!-- ✅ Show formatted date -->
+            <td><a href="{% url 'ticket_detail' ticket.ticket_id %}" class="view-btn">View Details</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No tickets found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'user_info' %}" class="back-btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

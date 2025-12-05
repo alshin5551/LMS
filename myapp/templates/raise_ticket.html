@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Raise a Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .success-message {
+            font-size: 18px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Raise a Ticket</h2>
+        
+        {% if ticket_id %}
+            <p class="success-message">✅ Ticket Submitted Successfully!</p>
+            <p>Your Ticket ID: <strong>{{ ticket_id }}</strong></p>
+            <a href="{% url 'home' %}" class="btn">Go to Home</a>
+        {% else %}
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- User Details -->
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+
+                <!-- Issue Details -->
+                <input type="text" name="title" placeholder="Issue Title" required>
+                <textarea name="description" placeholder="Describe your issue..." required></textarea>
+
+                <!-- Priority Dropdown -->
+                <label for="priority">Priority:</label>
+                <select name="priority" id="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <!-- Category Dropdown -->
+                <label for="category">Category:</label>
+                <select name="category" id="category" required>
+                    <option value="LMS Login Access">LMS Login Access</option>
+                    <option value="Content Issue">Content Issue</option>
+                    <option value="Technical Error">Technical Error</option>
+                </select>
+
+                <!-- Attachments -->
+                <label for="screenshots">Upload Screenshots:</label>
+                <input type="file" name="screenshots" id="screenshots" accept="image/*">
+
+                <label for="recordings">Upload Screen Recordings:</label>
+                <input type="file" name="recordings" id="recordings" accept="video/*">
+
+                <button type="submit" class="btn">Submit Ticket</button>
+            </form>
+        {% endif %}
+    </div>
+
+</body>
+</html>

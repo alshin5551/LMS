@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details - Admin View</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #007bff; }
+        .details { padding: 10px; border-bottom: 1px solid #ddd; }
+        .btn { display: block; margin-top: 20px; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; text-align: center; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+        .form-section { margin-top: 20px; padding: 10px; background: #f9f9f9; border-radius: 8px; }
+        .form-label { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Details - {{ user.username }}</h2>
+    
+    <div class="details"><strong>Username:</strong> {{ user.username }}</div>
+    <div class="details"><strong>Email:</strong> {{ user.email }}</div>
+    <div class="details"><strong>Staff Status:</strong> {% if user.is_staff %}Admin{% else %}Regular User{% endif %}</div>
+    <div class="details"><strong>Agent Status:</strong> {% if user.is_agent %}Agent{% else %}Not an Agent{% endif %}</div>
+    <br><br>
+    <!-- ✅ Admin can update user permissions -->
+     
+    <button type="submit" name="remove_user" style="background-color: red; color: white;">Remove User</button>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

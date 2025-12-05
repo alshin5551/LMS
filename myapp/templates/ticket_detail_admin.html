@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Details - Admin View</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #007bff; }
+        .details { padding: 10px; border-bottom: 1px solid #ddd; }
+        .btn { display: block; margin-top: 20px; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; text-align: center; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ticket Details - {{ ticket.ticket_id }}</h2>
+    
+    <div class="details"><strong>Title:</strong> {{ ticket.title }}</div>
+    <div class="details"><strong>Description:</strong> {{ ticket.description }}</div>
+    <div class="details"><strong>Priority:</strong> {{ ticket.priority }}</div>
+    <div class="details"><strong>Status:</strong> {{ ticket.status }}</div>
+    <div class="details"><strong>Submitted By:</strong> {{ ticket.name }} ({{ ticket.email }})</div>
+    <div class="details"><strong>Phone:</strong> {{ ticket.phone }}</div>
+    <div class="details"><strong>Category:</strong> {{ ticket.category }}</div>
+
+    <!-- ✅ Admin can update ticket status -->
+    <form method="POST">
+        {% csrf_token %}
+        <label><strong>Update Status:</strong></label>
+        <select name="status">
+            <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+            <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+        </select>
+        <button type="submit" class="btn">Update Status</button>
+    </form>
+
+    <!-- ✅ Navigation -->
+    <a href="{% url 'admin_dashboard' %}" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/images/bg.png') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background: rgba(0, 123, 255, 0.9);
+            padding: 15px;
+            text-align: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .navbar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            max-width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h2 {
+            color: #007bff;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 200px;
+        }
+        .footer {
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 123, 255, 0.8);
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ✅ Navbar -->
+<div class="navbar">
+    <a href="{% url 'admin_dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'ad_ticket_list' %}">🎫 Tickets</a>
+    <a href="{% url 'ad_user_list' %}">👥 Users</a>
+    <a href="{% url 'logout' %}" style="background:red;">🚪 Logout</a>
+</div>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+
+    <!-- ✅ Statistics Section -->
+    <div class="stats">
+        <div class="card">Total Tickets: {{ total_tickets }}</div>
+        <div class="card">Resolved Tickets: {{ resolved_tickets }}</div>
+        <div class="card">Pending Tickets: {{ pending_tickets }}</div>
+        <div class="card">Total Users: {{ total_users }}</div>
+        <div class="card">Total Agents: {{ total_agents }}</div>
+    </div>
+</div>
+
+<!-- ✅ Footer -->
+<div class="footer">
+    <p>Admin Panel | © 2025 MyProject</p>
+</div>
+
+</body>
+</html>

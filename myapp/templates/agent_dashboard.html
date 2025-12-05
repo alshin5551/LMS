@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        header { background-color: #007bff; color: white; padding: 15px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        .btn { background-color: #28a745; color: white; padding: 6px 10px; text-decoration: none; border-radius: 5px; }
+        .btn:hover { background-color: #218838; }
+        .filter-container { text-align: center; margin-top: 20px; }
+    </style>
+    <script>
+        function filterTickets() {
+            var priority = document.getElementById("priorityFilter").value;
+            document.querySelectorAll(".ticket-container").forEach(container => {
+                container.style.display = container.getAttribute("data-priority") === priority || priority === "all" ? "block" : "none";
+            });
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h2>Welcome, Agent {{ request.user.username }}</h2>
+    <a href="{% url 'logout' %}" class="btn">Logout</a>
+</header>
+
+<!-- ✅ Priority Filter -->
+<div class="filter-container">
+    <label for="priorityFilter">Filter by Priority:</label>
+    <select id="priorityFilter" onchange="filterTickets()">
+        <option value="all">All</option>
+        <option value="high">High 🔴</option>
+        <option value="medium">Medium 🟡</option>
+        <option value="low">Low 🟢</option>
+    </select>
+</div>
+
+<!-- ✅ Ticket Sections with Filter Functionality -->
+<div class="ticket-container" data-priority="high">
+    <h2>High Priority Tickets 🔴</h2>
+    <table>
+        <tr>
+            <th>Ticket ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for ticket in high_priority %}
+        <tr>
+            <td>{{ ticket.ticket_id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+                    <select name="status">
+                        <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+                        <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                        <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            </td>
+            <td><a href="{% url 'ticket_detail' ticket.ticket_id %}" class="btn">View Details</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No high priority tickets.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="ticket-container" data-priority="medium">
+    <h2>Medium Priority Tickets 🟡</h2>
+    <table>
+        <tr>
+            <th>Ticket ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for ticket in medium_priority %}
+        <tr>
+            <td>{{ ticket.ticket_id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+                    <select name="status">
+                        <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+                        <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                        <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            </td>
+            <td><a href="{% url 'ticket_detail' ticket.ticket_id %}" class="btn">View Details</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No medium priority tickets.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="ticket-container" data-priority="low">
+    <h2>Low Priority Tickets 🟢</h2>
+    <table>
+        <tr>
+            <th>Ticket ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for ticket in low_priority %}
+        <tr>
+            <td>{{ ticket.ticket_id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+                    <select name="status">
+                        <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>Open</option>
+                        <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                        <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            </td>
+            <td><a href="{% url 'ticket_detail' ticket.ticket_id %}" class="btn">View Details</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No low priority tickets.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
